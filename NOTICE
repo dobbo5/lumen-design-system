@@ -1,0 +1,8 @@
+Lumen Design System
+
+This library is built on Material UI (https://mui.com/material-ui/),
+Copyright (c) Call-Em-All, distributed under the MIT License:
+https://github.com/mui/material-ui/blob/master/LICENSE
+
+Styling uses Emotion (MIT). The typeface is Inter, distributed under the
+SIL Open Font License 1.1 and packaged by Fontsource.
