@@ -9,6 +9,7 @@ const colors = ['primary', 'secondary', 'error', 'warning', 'info', 'success'] a
 const meta = {
   title: 'Data display/Badge',
   component: Badge,
+  tags: ['atom'],
   args: { badgeContent: 4, children: <NotificationsIcon aria-label="Notifications" /> },
   argTypes: {
     color: { control: 'select', options: colors },
@@ -42,4 +43,8 @@ export const Overflow: Story = {
 
 export const Zero: Story = {
   args: { badgeContent: 0, showZero: true },
+};
+
+export const Invisible: Story = {
+  args: { invisible: true },
 };

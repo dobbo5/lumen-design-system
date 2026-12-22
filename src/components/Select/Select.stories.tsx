@@ -13,6 +13,7 @@ const options = [
 const meta = {
   title: 'Inputs/Select',
   component: Select,
+  tags: ['atom'],
   args: { label: 'Role', options },
   argTypes: {
     size: { control: 'inline-radio', options: ['small', 'medium'] },

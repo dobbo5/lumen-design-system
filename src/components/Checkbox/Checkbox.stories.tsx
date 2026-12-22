@@ -8,6 +8,7 @@ const colors = ['primary', 'secondary', 'error', 'warning', 'info', 'success'] a
 const meta = {
   title: 'Inputs/Checkbox',
   component: Checkbox,
+  tags: ['atom'],
   args: { label: 'Email me updates' },
   argTypes: {
     color: { control: 'select', options: colors },
@@ -41,6 +42,7 @@ export const Sizes: Story = {
 };
 
 export const States: Story = {
+  tags: ['state'],
   render: (args) => (
     <Stack>
       <Checkbox {...args} label="Unchecked" />
@@ -50,4 +52,16 @@ export const States: Story = {
       <Checkbox {...args} label="Disabled and checked" disabled defaultChecked />
     </Stack>
   ),
+};
+
+export const Checked: Story = {
+  args: { defaultChecked: true },
+};
+
+export const Indeterminate: Story = {
+  args: { indeterminate: true },
+};
+
+export const Disabled: Story = {
+  args: { disabled: true },
 };

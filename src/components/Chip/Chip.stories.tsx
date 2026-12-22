@@ -9,6 +9,7 @@ const variants = ['filled', 'soft', 'outlined'] as const;
 const meta = {
   title: 'Data display/Chip',
   component: Chip,
+  tags: ['atom'],
   args: { label: 'Chip' },
   argTypes: {
     variant: { control: 'inline-radio', options: variants },

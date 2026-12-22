@@ -6,6 +6,7 @@ import { TextField } from './TextField';
 const meta = {
   title: 'Inputs/TextField',
   component: TextField,
+  tags: ['atom'],
   args: { label: 'Email', placeholder: 'you@example.com' },
   argTypes: {
     size: { control: 'inline-radio', options: ['small', 'medium'] },
