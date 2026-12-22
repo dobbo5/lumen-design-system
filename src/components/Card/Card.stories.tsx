@@ -9,6 +9,7 @@ import { Card } from './Card';
 const meta = {
   title: 'Surfaces/Card',
   component: Card,
+  tags: ['organism'],
   args: {
     title: 'Team plan',
     subtitle: 'Billed yearly',

@@ -24,6 +24,7 @@ function DialogDemo(props: DialogProps) {
 const meta = {
   title: 'Feedback/Dialog',
   component: Dialog,
+  tags: ['organism'],
   args: {
     open: false,
     title: 'Publish changes?',

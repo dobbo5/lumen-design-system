@@ -57,3 +57,19 @@ export const WithAction: Story = {
     ),
   },
 };
+
+export const Info: Story = {
+  args: { open: true, severity: 'info' },
+};
+
+export const Warning: Story = {
+  args: { open: true, severity: 'warning' },
+};
+
+export const Standard: Story = {
+  args: { open: true, severity: 'success', variant: 'standard' },
+};
+
+export const Outlined: Story = {
+  args: { open: true, severity: 'success', variant: 'outlined' },
+};

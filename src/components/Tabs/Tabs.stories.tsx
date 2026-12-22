@@ -11,6 +11,7 @@ const items = [
 const meta = {
   title: 'Navigation/Tabs',
   component: Tabs,
+  tags: ['organism'],
   args: { items, 'aria-label': 'Project sections' },
   argTypes: {
     color: { control: 'inline-radio', options: ['primary', 'secondary'] },

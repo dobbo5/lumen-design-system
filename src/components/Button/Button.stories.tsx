@@ -10,6 +10,7 @@ const sizes = ['small', 'medium', 'large'] as const;
 const meta = {
   title: 'Actions/Button',
   component: Button,
+  tags: ['atom'],
   args: { children: 'Button' },
   argTypes: {
     variant: { control: 'inline-radio', options: variants },

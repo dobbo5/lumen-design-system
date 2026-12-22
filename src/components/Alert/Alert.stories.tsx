@@ -10,6 +10,7 @@ const variants = ['standard', 'filled', 'outlined'] as const;
 const meta = {
   title: 'Feedback/Alert',
   component: Alert,
+  tags: ['atom'],
   args: { severity: 'info', children: 'Your plan renews on the first of the month.' },
   argTypes: {
     severity: { control: 'inline-radio', options: severities },

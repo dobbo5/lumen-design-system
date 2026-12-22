@@ -8,6 +8,7 @@ const colors = ['primary', 'secondary', 'error', 'warning', 'info', 'success'] a
 const meta = {
   title: 'Inputs/Switch',
   component: Switch,
+  tags: ['atom'],
   args: { label: 'Notifications' },
   argTypes: {
     color: { control: 'select', options: colors },
@@ -47,4 +48,8 @@ export const Disabled: Story = {
       <Switch {...args} label="On" disabled defaultChecked />
     </Stack>
   ),
+};
+
+export const Checked: Story = {
+  args: { defaultChecked: true },
 };

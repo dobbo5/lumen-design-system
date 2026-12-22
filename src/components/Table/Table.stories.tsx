@@ -33,6 +33,7 @@ const rows: Invoice[] = [
 const meta = {
   title: 'Data display/Table',
   component: Table,
+  tags: ['organism'],
   args: { columns, rows, getRowId: (row: Invoice) => row.id, 'aria-label': 'Invoices' },
   argTypes: {
     size: { control: 'inline-radio', options: ['small', 'medium'] },
