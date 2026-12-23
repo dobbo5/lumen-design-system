@@ -1,0 +1,184 @@
+{
+  "version": 1,
+  "sources": [
+    {
+      "format": "object",
+      "files": [
+        "src/theme/palette.ts",
+        "src/theme/shape.ts",
+        "src/theme/spacing.ts",
+        "src/theme/typography.ts"
+      ],
+      "dialect": "mui",
+      "roots": {
+        "brand": {
+          "at": "brand"
+        },
+        "shape": {
+          "at": "shape"
+        },
+        "spacing": {
+          "at": "spacing"
+        },
+        "fontFamily": {
+          "at": "fontFamily"
+        },
+        "typography": {
+          "at": "typography"
+        },
+        "darkPalette": {
+          "at": "palette",
+          "modes": {
+            "colorScheme": "dark"
+          }
+        },
+        "lightPalette": {
+          "at": "palette",
+          "modes": {
+            "colorScheme": "light"
+          }
+        }
+      }
+    }
+  ],
+  "libraries": [
+    {
+      "name": "palette",
+      "names": [
+        "brand.indigo.*0",
+        "brand.slate.*0"
+      ]
+    },
+    {
+      "name": "tokens",
+      "names": [
+        "*"
+      ]
+    }
+  ],
+  "axes": [
+    {
+      "name": "colorScheme",
+      "modes": [
+        "light",
+        "dark"
+      ],
+      "default": "light"
+    }
+  ],
+  "collections": [
+    {
+      "name": "Palette",
+      "names": [
+        "brand.indigo.*0",
+        "brand.slate.*0"
+      ],
+      "axes": []
+    },
+    {
+      "name": "Color",
+      "names": [
+        "brand.amber.*",
+        "palette.*"
+      ],
+      "axes": [
+        "colorScheme"
+      ]
+    },
+    {
+      "name": "Typography",
+      "files": [
+        "src/theme/shape.ts",
+        "src/theme/spacing.ts",
+        "src/theme/typography.ts"
+      ],
+      "axes": []
+    }
+  ],
+  "cssVariables": {
+    "pattern": "--lumen-{name}",
+    "separator": "-",
+    "emit": [
+      {
+        "names": [
+          "brand.*",
+          "typography.*"
+        ],
+        "properties": []
+      }
+    ]
+  },
+  "storybook": {
+    "globals": [
+      {
+        "modes": {
+          "colorScheme": "light"
+        },
+        "globals": {
+          "colorMode": "light"
+        }
+      },
+      {
+        "modes": {
+          "colorScheme": "dark"
+        },
+        "globals": {
+          "colorMode": "dark"
+        }
+      }
+    ]
+  },
+  "grammar": {
+    "separator": ".",
+    "patterns": [
+      {
+        "library": "palette",
+        "segments": [
+          {
+            "name": "namespace",
+            "values": [
+              "brand"
+            ]
+          },
+          {
+            "name": "name"
+          },
+          {
+            "name": "variant"
+          }
+        ]
+      },
+      {
+        "library": "tokens",
+        "segments": [
+          {
+            "name": "category",
+            "values": [
+              "brand",
+              "palette",
+              "shape",
+              "spacing",
+              "typography"
+            ]
+          },
+          {
+            "name": "name",
+            "optional": true
+          },
+          {
+            "name": "variant",
+            "optional": true
+          }
+        ]
+      }
+    ]
+  },
+  "surfaces": [
+    {
+      "token": "palette.background.default"
+    },
+    {
+      "token": "palette.background.paper"
+    }
+  ]
+}
