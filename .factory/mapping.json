@@ -1,7 +1,8 @@
 {
-  "version": 1,
+  "schema": 2,
   "sources": [
     {
+      "id": "theme",
       "format": "object",
       "files": [
         "src/theme/palette.ts",
@@ -41,138 +42,137 @@
       }
     }
   ],
+  "ignored": [],
+  "axes": [
+    {
+      "name": "colorScheme",
+      "default": "light",
+      "modes": [
+        {
+          "name": "light"
+        },
+        {
+          "name": "dark"
+        }
+      ]
+    }
+  ],
   "libraries": [
     {
       "name": "palette",
       "names": [
         "brand.indigo.*0",
         "brand.slate.*0"
+      ],
+      "naming": {
+        "separator": ".",
+        "patterns": [
+          [
+            {
+              "name": "namespace",
+              "values": [
+                "brand"
+              ]
+            },
+            {
+              "name": "name"
+            },
+            {
+              "name": "variant"
+            }
+          ]
+        ]
+      },
+      "css": {
+        "pattern": "--lumen-{name}",
+        "separator": "-",
+        "emits": [
+          {
+            "names": [
+              "brand.*",
+              "typography.*"
+            ],
+            "properties": []
+          }
+        ]
+      },
+      "collections": [
+        {
+          "name": "Palette",
+          "names": [
+            "brand.indigo.*0",
+            "brand.slate.*0"
+          ],
+          "axes": []
+        }
       ]
     },
     {
       "name": "tokens",
       "names": [
         "*"
-      ]
-    }
-  ],
-  "axes": [
-    {
-      "name": "colorScheme",
-      "modes": [
-        "light",
-        "dark"
       ],
-      "default": "light"
-    }
-  ],
-  "collections": [
-    {
-      "name": "Palette",
-      "names": [
-        "brand.indigo.*0",
-        "brand.slate.*0"
-      ],
-      "axes": []
-    },
-    {
-      "name": "Color",
-      "names": [
-        "brand.amber.*",
-        "palette.*"
-      ],
-      "axes": [
-        "colorScheme"
-      ]
-    },
-    {
-      "name": "Typography",
-      "files": [
-        "src/theme/shape.ts",
-        "src/theme/spacing.ts",
-        "src/theme/typography.ts"
-      ],
-      "axes": []
-    }
-  ],
-  "cssVariables": {
-    "pattern": "--lumen-{name}",
-    "separator": "-",
-    "emit": [
-      {
-        "names": [
-          "brand.*",
-          "typography.*"
-        ],
-        "properties": []
-      }
-    ]
-  },
-  "storybook": {
-    "globals": [
-      {
-        "modes": {
-          "colorScheme": "light"
-        },
-        "globals": {
-          "colorMode": "light"
-        }
+      "naming": {
+        "separator": ".",
+        "patterns": [
+          [
+            {
+              "name": "category",
+              "values": [
+                "brand",
+                "palette",
+                "shape",
+                "spacing",
+                "typography"
+              ]
+            },
+            {
+              "name": "name",
+              "optional": true
+            },
+            {
+              "name": "variant",
+              "optional": true
+            }
+          ]
+        ]
       },
-      {
-        "modes": {
-          "colorScheme": "dark"
-        },
-        "globals": {
-          "colorMode": "dark"
-        }
-      }
-    ]
-  },
-  "grammar": {
-    "separator": ".",
-    "patterns": [
-      {
-        "library": "palette",
-        "segments": [
+      "css": {
+        "pattern": "--lumen-{name}",
+        "separator": "-",
+        "emits": [
           {
-            "name": "namespace",
-            "values": [
-              "brand"
-            ]
-          },
-          {
-            "name": "name"
-          },
-          {
-            "name": "variant"
+            "names": [
+              "brand.*",
+              "typography.*"
+            ],
+            "properties": []
           }
         ]
       },
-      {
-        "library": "tokens",
-        "segments": [
-          {
-            "name": "category",
-            "values": [
-              "brand",
-              "palette",
-              "shape",
-              "spacing",
-              "typography"
-            ]
-          },
-          {
-            "name": "name",
-            "optional": true
-          },
-          {
-            "name": "variant",
-            "optional": true
-          }
-        ]
-      }
-    ]
-  },
+      "collections": [
+        {
+          "name": "Color",
+          "names": [
+            "brand.amber.*",
+            "palette.*"
+          ],
+          "axes": [
+            "colorScheme"
+          ]
+        },
+        {
+          "name": "Typography",
+          "files": [
+            "src/theme/shape.ts",
+            "src/theme/spacing.ts",
+            "src/theme/typography.ts"
+          ],
+          "axes": []
+        }
+      ]
+    }
+  ],
   "surfaces": [
     {
       "token": "palette.background.default"
@@ -180,5 +180,26 @@
     {
       "token": "palette.background.paper"
     }
-  ]
+  ],
+  "storybook": {
+    "globals": [
+      {
+        "name": "colorMode",
+        "values": [
+          {
+            "value": "light",
+            "modes": {
+              "colorScheme": "light"
+            }
+          },
+          {
+            "value": "dark",
+            "modes": {
+              "colorScheme": "dark"
+            }
+          }
+        ]
+      }
+    ]
+  }
 }
